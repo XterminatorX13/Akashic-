@@ -1,0 +1,89 @@
+/* ========================================
+   AKASHIC — Shell Layout
+   ======================================== */
+
+#app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Sidebar — Collapsible Icon Rail */
+.sidebar {
+    width: var(--sidebar-collapsed-w);
+    background: rgba(18, 18, 22, .6);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-lg) var(--sp-sm);
+    height: 100%;
+    z-index: var(--z-sidebar);
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: width .35s cubic-bezier(.16, 1, .3, 1),
+        padding .35s cubic-bezier(.16, 1, .3, 1);
+}
+
+.sidebar:hover {
+    width: var(--sidebar-w);
+    padding: var(--sp-lg) var(--sp-md);
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .01) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.topbar {
+    height: var(--topbar-h);
+    padding: 0 var(--sp-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--glass-border);
+    flex-shrink: 0;
+    z-index: var(--z-topbar);
+    background: rgba(10, 10, 12, .8);
+    backdrop-filter: blur(12px);
+}
+
+.view-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--sp-lg) var(--sp-xl);
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .01) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.view-section {
+    animation: fadeIn .4s var(--ease-out);
+}
+
+/* Inspector */
+.inspector {
+    width: var(--inspector-w);
+    background: rgba(18, 18, 22, .4);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid var(--glass-border);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+    z-index: var(--z-inspector);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, .5);
+}
+
+.inspector-fade {
+    animation: fadeIn var(--duration-slow) ease;
+}

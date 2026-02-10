@@ -1,0 +1,371 @@
+/* ========================================
+   AKASHIC — Base Styles
+   ======================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-1);
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(255, 45, 70, .05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(255, 45, 70, .03) 0%, transparent 50%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1rem;
+}
+
+h4 {
+    font-size: 0.85rem;
+}
+
+code,
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Selection */
+::selection {
+    background: var(--accent-glow);
+    color: var(--text-1);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shimmer {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+@keyframes stripes {
+    to {
+        background-position: 30px 0;
+    }
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px) scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateX(100px) scale(.8);
+    }
+}
+
+@keyframes ctxIn {
+    from {
+        opacity: 0;
+        transform: scale(.9) translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Utility classes */
+.fade-in {
+    animation: fadeIn var(--duration-slow) var(--ease-out);
+}
+
+.scale-in {
+    animation: scaleIn var(--duration-normal) var(--ease-out);
+}
+
+.pulse {
+    animation: pulse 2s ease infinite;
+}
+
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .03), transparent);
+    animation: shimmer 3s infinite;
+}
+
+/* ========================================
+   BACKDROP & HERO
+   ======================================== */
+.app-backdrop {
+    position: fixed;
+    inset: -20px;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--bg-deep);
+    pointer-events: none;
+}
+
+.backdrop-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.4) saturate(1.2);
+    transition: opacity .8s ease;
+    opacity: 0;
+}
+
+.backdrop-layer.active {
+    opacity: 1;
+}
+
+/* Hero Banner in Library */
+.library-hero {
+    position: relative;
+    height: 420px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: var(--sp-xl);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center top;
+    border: 1px solid var(--glass);
+}
+
+.library-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5, 5, 5, 1) 0%, rgba(5, 5, 5, .8) 40%, transparent 100%);
+}
+
+.library-hero__content {
+    position: relative;
+    padding: var(--sp-xl);
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+}
+
+.library-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: rgba(255, 45, 70, .2);
+    color: var(--accent);
+    font-size: .7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-bottom: var(--sp-sm);
+    border: 1px solid rgba(255, 45, 70, .3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.library-hero__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: .8rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, .8);
+    font-weight: 800;
+}
+
+.library-hero__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: .9rem;
+    color: var(--text-2);
+    margin-bottom: 1.2rem;
+}
+
+.library-hero__synopsis {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-1);
+    opacity: .9;
+    margin-bottom: 2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 700px;
+}
+
+.library-hero__actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-hero {
+    background: var(--text-1);
+    color: black;
+    border: none;
+    padding: .8rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    cursor: pointer;
+    transition: transform .2s var(--ease-bounce), box-shadow .2s;
+}
+
+.btn-hero:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 255, 255, .2);
+}
+
+.btn-hero--glass {
+    background: rgba(0, 0, 0, .4);
+    color: white;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.btn-hero--glass:hover {
+    background: rgba(0, 0, 0, .6);
+    box-shadow: 0 0 30px rgba(0, 0, 0, .2);
+    border-color: rgba(255, 255, 255, .2);
+}
